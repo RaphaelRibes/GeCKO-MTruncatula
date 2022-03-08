@@ -31,28 +31,19 @@ If your cluster uses Conda environments, Conda will likely be readily available,
 *** OPTIONS ***
 
 POSSIBLE ACTIONS:
+The launcher's default behavior is to run the workflow, but other actions can be called instead:
+
 --help: to print the help
 $ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --help
 
 --dryrun: to only dryrun the workflow (and detect potential errors) without actually running it
 $ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --workflow WorkflowName --dryrun
 
---unlock: to unlock the folder
-This must be used in case a previous Snakemake run was ended abruptly, and Snakemake returns an error such as:
-    "Error: Directory cannot be locked. Please make sure that no other Snakemake process is trying to create the same files in the following directory:
-    ...
-    If you are sure that no other instances of snakemake are running on this directory, the remaining lock was likely caused by a kill signal or a power loss. It can be removed with the --unlock argument."
-It can be combined with other actions. For example, to unlock and then run the workflow:
-$ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --workflow DataCleaning --unlock --run-with-conda
-
 --report: to write an html report of the workflow's last run
 $ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --workflow DataCleaning --report
 
 --diagram: to write an svg diagram of the workflow
 $ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --workflow DataCleaning --diagram
-
---run-with-conda: to actually run the workflow. Conda is used to manage the tools used in the different steps, and a conda environment will be built every time you run a new workflow in a new folder.
-$ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --workflow DataCleaning --run-with-conda
 
 --conda-create-envs-only: to only create the workflow's conda environment without running the workflow
 $ ./runSnakemakeWorkflow.sh --workflow-path PATH/TO/SMK_DIR --workflow DataCleaning --conda-create-envs-only
