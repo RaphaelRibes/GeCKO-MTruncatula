@@ -1,0 +1,8 @@
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - vcftools = 0.1.16
+  - bcftools = 1.15
+  

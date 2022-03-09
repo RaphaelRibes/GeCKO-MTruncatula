@@ -3,6 +3,7 @@ channels:
   - bioconda
 
 dependencies:
-  - vcftools = 0.1.16
-  - bcftools = 1.15
+  - gatk4 = 4.2.5.0 
+
+
   
