@@ -30,7 +30,7 @@ chroms = [
     ('chr7B', 777835607)]
 
 
-with open(vcf, 'r') as f1:
+with open(vcf, 'r', errors="replace") as f1:
     with open(vcf_converted, 'w') as f2:
         for line in f1:
             if flag and re.match('##source', line):
@@ -53,7 +53,6 @@ with open(vcf, 'r') as f1:
             bits[1] = str(pos)
             df.loc[i] = bits
             i = i+1
-            #f2.write('\t'.join(bits) + '\n')
         df2 = df.sort_values(by=['#CHROM','POS'], ascending = (True, True))
         df2.reset_index(inplace=True, drop=True)
         for row in range(len(df2)):
