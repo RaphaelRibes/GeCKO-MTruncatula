@@ -56,9 +56,20 @@ else:
 # Plot one histogram per column and save it to the output pdf
 with PdfPages(pdf_output) as pdf:
     for column in infos:
-        fig, ax = plt.subplots()
-        infos.hist(column, ax=ax, bins=bins)
-        pdf.savefig(fig)
+        if (column == "Qual"):
+            fig, ax = plt.subplots()
+            plt.hist(numpy.log10(infos["Qual"]), bins=bins)
+            y_min, y_max = plt.gca().get_ylim()
+            plt.text(0, 1.1, "Qual thresholds", color="#2F4F4F", transform = ax.transAxes)
+            for i in 10, 20, 30, 40:
+              plt.axvline(numpy.log10(i), color="#2F4F4F", linestyle='dashed', linewidth=1)
+              plt.text(1.01*numpy.log10(i), i/100*y_max, i, color="#2F4F4F")
+            plt.title("log10(Qual)")
+            pdf.savefig(fig)
+        else:
+            fig, ax = plt.subplots()
+            infos.hist(column, ax=ax, bins=bins)
+            pdf.savefig(fig)
     for key in others_converted_to_float.keys():
         fig, ax = plt.subplots()
         np_arr = numpy.array(others_converted_to_float[key])
