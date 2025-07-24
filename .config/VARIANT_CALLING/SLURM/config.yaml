@@ -33,6 +33,9 @@ set-threads:
   - HaplotypeCaller=5
   - GenomicsDBImport=20
   - GLnexus_JointGenotyping=32
+  - Plot_GVCFVariantsAlongGenome=5
+  - Plot_GVCFDPBoxplot=5
+  - Plot_GVCFVariablesHistograms=5
 
 # ---------------------------------------------------- #
 ## YOU DO NOT NEED TO MODIFY ANYTHING BELOW THIS LINE ##
