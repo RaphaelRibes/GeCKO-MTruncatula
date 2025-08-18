@@ -1,5 +1,5 @@
-Fork of [GeCKO](https://github.com/RaphaelRibes/GeCKO-MTruncatula.git) on Github.
-I imported it so it's pretty in the project but please refer to the Github page for version comming after this commit (18/08/2025). 
+Fork of [GeCKO](https://github.com/GE2POP/GeCKO.git) on Github.
+I imported it so it's pretty in the project but please refer to the [Github page](https://github.com/RaphaelRibes/GeCKO-MTruncatula.git) for version comming after this commit (18/08/2025). 
 
 ## Project overview  
 This repository provides several workflows to clean sequenced reads, map them to the reference of your choice, call variants and filter the resulting VCF file. They are especially appropriate for data sequenced after target enrichment capture, but can be used for other types of sequenced reads.
